@@ -1,0 +1,46 @@
+:root{
+    --bckg-clr : rgb(68, 138, 12);
+    --crd-bckg-clr:white;
+    --txt-clr:black;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    background-color: var(--bckg-clr);
+}
+li{
+    list-style: none;
+}
+
+.clientData{
+    border-bottom: 2px solid var(--txt-clr);
+}
+.layer-2{
+    background-color: var(--crd-bckg-clr);
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+}
+.item{
+    padding: 2px;
+    display: flex;
+    justify-content: end;
+    gap: 20px;
+}
+.iName{
+    margin-right: auto;
+}
+.clientData{
+    display: flex;
+    gap: 20px;
+}
+.oButtons{
+    margin-left: auto;
+}
+.layer-7{
+    background-color: var(--crd-bckg-clr);
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    }
