@@ -13,13 +13,7 @@ body{
 li{
     list-style: none;
 }
-section{
-    margin: 10px;
-    border: 3px dashed coral;
-}
-div{
-    border: 3px dashed magenta;
-}
+
 
 .clientData{
     border-bottom: 2px solid var(--txt-clr);
