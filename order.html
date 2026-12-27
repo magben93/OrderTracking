@@ -13,7 +13,28 @@
             <button onclick="loadListByItem()">Item</button>
             <button>Add</button>
     </section>
+    <section class="fundation" id="ERROR"></section>
     <section class="fundation" id="main">
+        <div class="layer-21">
+            <input id="newCName" type="text" placeholder="Client Name">
+            <input id="newDueDate" type="date">
+            <input id="newCCom" type="text" placeholder="comment">
+            <button onclick="addOrderToOrderList()">AddOrder</button> 
+        </div>
+        <div class="layer-22">
+            <li>
+                <span>Tepikrém 180g</span>
+                <span>30 (2)</span>
+                <button onclick="removeFromTempOrderList()">(-)</button>
+            </li>
+        </div>
+        <div class="layer-23">
+            <input id="newCCom" type="text" placeholder="item">
+            <input id="newCCom" type="number" placeholder="db/kg" style="width: 40px;">
+            <input id="newCCom" type="number" placeholder="box" style="width: 40px;">
+            <input id="newCCom" type="text" placeholder="comment">
+            <button >(+)</button>
+        </div>
 
     </section>
     
@@ -22,7 +43,6 @@
 <script src="orderList.js"></script>
 <script src="orderFunctions.js"></script>
 <script>
-loadListByDate()
-//loadListByItem()
+//loadListByDate()
 </script>
 </html>

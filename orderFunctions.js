@@ -1,51 +1,41 @@
 
 function loadListByDate(){
     let list = orderList;
-    /*
-    let controlDateList = [];
-    let tempList=[];
-// get list sorted by date
-    for(let i = 0; i <list.length ; i++){
-        if(!controlDateList.includes(list[i].dueDate)){
-            controlDateList.push(list[i].dueDate)
-        }};
-    for (let j = 0; j<controlDateList.length ; j++){
-        for(let i = 0; i <list.length ; i++){
-            if(controlDateList[j]===list[i].dueDate){
-                tempList.push(list[i])
-            }
-        }};
-        */
+    
 // load HTML
     let mainZone = document.getElementById("main");
     mainZone.innerHTML='';
 
     for(let k = 0; k<controlDateList.length; k++){
-        mainZone.innerHTML += '<section class="layer-1" id="'+controlDateList[k]+'">'+
+        mainZone.innerHTML += '<section class="layer-01" id="'+controlDateList[k]+'">'+
             '<p class="date">'+controlDateList[k]+'</p></section>'
             for(let i = 0; i<tempList.length ; i++){
             if(controlDateList[k]===tempList[i].dueDate){
                 let htmlItemListTemplate = ''
                 for(let j = 0; j < tempList[i].items.length; j++){
+                    let x ='<input class="iCom" id="com-'+i+'-'+j+'" type="text" placeholder="comment">';
+                    if (tempList[i].items[j].iCom !== ''){
+                        x='<span class="iCom">'+tempList[i].items[j].iCom+'</span>'
+                    }
                     htmlItemListTemplate += '<li class="item">'+
                         '<span class="iName">'+tempList[i].items[j].iName+'</span>'+
                         '<span class="iAmmo">'+tempList[i].items[j].iNum+'('+tempList[i].items[j].bNum+')</span>'+
-                        '<input class="iCom" type="text" placeholder="comment">'+
-                        '<button class="iRBut" onclick="">oK</button>'+
+                        x+
+                        '<button class="iRBut" onclick="completeItem('+i+','+j+')">oK</button>'+
                     '</li>'
                 }
             
-                document.getElementById(controlDateList[k]).innerHTML += '<section class="layer-2">'+
+                document.getElementById(controlDateList[k]).innerHTML += '<section class="layer-02">'+
                         '<div class="clientData">'+
                             '<span class="cName">'+tempList[i].cName+'</span>'+
                             '<span class="dueDate">'+tempList[i].dueDate+'</span>'+
                             '<span class="cCom">'+tempList[i].cCom+'</span>'+
                             '<span class="oButtons">'+
-                                '<button>Archive</button>'+
+                                '<button onclick="archiveOrder('+i+')">Archive</button>'+
                                 '<button>Edit</button>'+
                                 '<button>PDF</button>'+
                             '</span>'+
-                        '</div><div class="layer-3">'+
+                        '</div><div class="layer-03">'+
                             htmlItemListTemplate+
                             '</div></section>'
             }}}
@@ -78,15 +68,47 @@ function loadListByItem(){
             }
     }}
     for(let i = 0; i<tempItemList.length; i++){
-        mainZone.innerHTML += '<section class="layer-2" id="'+controlDateList[i]+'">'+
+        mainZone.innerHTML += '<section class="layer-11" id="'+controlDateList[i]+'">'+
             '<p class="clientData">'+controlDateList[i]+'</p></section>';
         for(let j = 0; j<tempItemList[i].items.length;j++){
             document.getElementById(controlDateList[i]).innerHTML += 
             '<li><span>'+tempItemList[i].items[j].iName+'</span><span> - '+tempItemList[i].items[j].iNum+
             ' ('+tempItemList[i].items[j].bNum+')</span></li>'
         }
-        
     }
+};
+function completeItem(x,y){
+    orderList[x].items[y].iCom = document.getElementById('com-'+x+'-'+y).value;
+    loadListByDate();
+};
 
-    console.log(tempItemList)
+function archiveOrder(x){
+    orderList.splice(x,1);
+    loadListByDate();
+};
+
+function removeFromTempOrderList(){};
+
+function addOrderToOrderList(){
+    let newOrder = {dueDate:'',cName:'',oID:'',cCom:'',items:[]};
+
+    let newCName = document.getElementById("newCName");
+    if (newCName.value === ''){sgww('no client name')}
+    else newOrder.cName = newCName.value;
+
+    let dueDate = document.getElementById("newDueDate").innerHTML;
+    let cCom = document.getElementById("newCCom").innerHTML;
+    let items = [{iName:'Szeletelt borsos pastrami 500g',iH:false,iF:false,iNum:36,bNum:3,iLOT:'',iExpDate:'',iCom:'',iReady:false},];
+
+    console.log(newOrder)
+};
+
+function sgww (msg){
+    let errorSpace = document.getElementById("ERROR")
+    if (msg === 0){
+        errorSpace.innerHTML=''
+    }
+    else {
+        errorSpace.innerHTML= '<p>'+msg+'<button onclick="sgww(0)">oK</button> </p>'
+    }
 }
